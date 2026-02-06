@@ -1,0 +1,1310 @@
+@import url('https://fonts.googleapis.com/css2?family=Coiny&family=Titan+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nerko+One&family=Sriracha&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, .close {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+:root{
+    --color-pink: #feecea;
+    --color-white: #fff;
+    --color-black: #333;
+    --color-text-pink: #ff7882;
+    --color-heart: #F61F1F;
+    --color-bg-letter: #fff8e4;
+    --color-border: #DACCBF;
+}
+html{
+    height: 100%;
+    overflow-x: hidden;
+}
+body {
+    position: relative;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-image:linear-gradient(var(--color-pink), var(--color-pink));
+    overflow-x: hidden;
+    width: 100%;
+}
+#wrapper{
+    position: relative;
+    background-color: transparent;
+    background-image: linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255,1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent);
+    min-height: 100vh;
+    height: auto;
+    background-size: 80px 80px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 1;
+    width: 100%;
+    padding-bottom: 50px;
+}
+.flag__birthday{
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-200px);
+    animation: translateYFlag 1.5s 2s forwards;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+    position: relative;
+    min-height: 150px;
+}
+@keyframes translateYFlag{
+    to{
+        transform: translateY(-10px);
+    }
+}
+.flag__birthday .flag__left{
+    transform: rotate(-10deg) translate(0px, 30px);
+    position: absolute;
+    left: 0;
+    width: auto;
+}
+.flag__birthday .flag__right{
+    transform: rotate(10deg) translate(0px, 30px) scaleX(-1);
+    position: absolute;
+    right: 0;
+    width: auto;
+}
+.content{
+    width: 100%;
+    position: relative;
+    display: flex;
+    padding-top: 3rem;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.content .left, .content .right{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content .left,
+.content .right {
+  width: 50%;
+}
+
+/* Desktop specific improvements */
+@media (min-width: 1024px) {
+  .content {
+    padding-top: 4rem;
+    gap: 40px;
+  }
+  
+  .content .left {
+    padding-right: 30px;
+  }
+  
+  .content .right {
+    padding-left: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .content .left,
+  .content .right {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.left .btn{
+    transform: scale(0);
+    animation: scaleCricle 2s 16s forwards ease-in-out;
+}
+#btn__letter{
+    position: relative;
+    margin-top: 30px;
+    background-color: var(--color-text-pink);
+    outline: none;
+    padding: 8px 20px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    border: 3px solid var(--color-black);
+    font-family: "Sriracha", cursive;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transform: scale(1);
+    transition: all .5s ease-in-out;
+}
+#btn__letter:active{
+    transform: scale(0.9);
+}
+
+@media (hover: hover) {
+    #btn__letter:active {
+        transform: scale(0.7);
+    }
+}
+#btn__letter i{
+    margin-left: 5px;
+}
+#btn__letter:hover{
+    border-color: var(--color-heart);
+    background-color: var(--color-heart);
+    color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#btn__letter:hover i{
+    animation: rotateHeart 1s infinite linear;
+}
+@keyframes rotateHeart{
+    0%,50%, 100%{
+        transform: rotate(0deg);
+    }
+    25%{
+        transform: rotate(12deg);
+    }
+    75%{
+        transform: rotate(-12deg);
+    }
+}
+.title{
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: "Titan One", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    flex-direction: column;
+    perspective: 1000px;
+}
+.title .happy, .title .birthday{
+    position: relative;
+    text-shadow: 4px 4px var(--color-black), 
+                -4px 4px var(--color-black), 
+                4px -4px var(--color-black), 
+                -4px -4px var(--color-black), 
+                4px 8px 0 var(--color-black);
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+}
+.title .happy{
+    color: var(--color-white);
+}
+.title .happy span, .title .birthday span{
+    transform: translateY(50px);
+    opacity: 0;
+    visibility: hidden;
+    animation: txtTranslateY .5s var(--t) forwards;
+}
+@keyframes txtTranslateY{
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+.title .birthday{
+    color: var(--color-text-pink);
+}
+
+.title .hat{
+    position: absolute;
+    right: 45px;
+    top: -350px;
+    transform: rotate(-40deg);
+    z-index: -1;
+    animation: topHat 4s 7s forwards ease;
+}
+
+@media (min-width: 1024px) {
+    .title .hat {
+        right: 60px;
+    }
+    
+    .title .hat img {
+        width: 150px;
+    }
+}
+@keyframes topHat{
+    20%, 30%{
+        top: -30px;
+        transform-origin: left;
+        transform: rotate(-40deg);
+    }
+    35%, 100%{
+        top: -30px;
+        transform: rotate(0deg);
+    }
+}
+.date__of__birth, .name{
+    display: flex;
+    justify-content:space-around;
+    align-items: center;
+    background-color: var(--color-text-pink);
+    border-radius: 50px;
+    margin-top: 20px;
+    font-family: "Sriracha", cursive;
+    
+}
+.date__of__birth{
+    border: 3px solid var(--color-black);
+    position: relative;
+    transform: translateY(-100px);
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    width: 0px;
+    animation: dateOfBirth 5s 9s forwards;
+}
+@keyframes dateOfBirth{
+    20%,40%{
+        width: 0px;
+        height: 0;
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+    }
+    45%{
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+        width: 300px;
+        height: 0px;
+    }
+    50%,100%{
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+        width: 300px;
+        height: 50px;
+    }
+}
+.name{
+    position: absolute;
+    padding: 0px 40px;
+    bottom: -20px;
+    border: 3px solid var(--color-black);
+}
+.date__of__birth span, .name span{
+    font-weight: bold;
+    margin: 0px 40px;
+}
+.date__of__birth span{
+    font-size: 1.2rem;
+}
+
+@media (min-width: 1024px) {
+    .date__of__birth span {
+        font-size: 1.4rem;
+    }
+}
+.name span{
+    font-size: 1.7rem;
+}
+
+@media (min-width: 1024px) {
+    .name span {
+        font-size: 1.9rem;
+    }
+}
+.right .box__account{
+    position: relative;
+    transform: translateY(700px);
+    animation: topBoxImage 8s 7s forwards ease-in;
+}
+@keyframes topBoxImage{
+    to{
+        transform: translateY(0);
+    }
+}
+.content .right .image {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border: 6px solid var(--color-black);
+}
+
+@media (min-width: 1200px) {
+  .content .right .image {
+    width: 350px;
+    height: 350px;
+  }
+}
+
+.content .right .image img{
+    width: 100%;
+    object-fit: cover;
+
+}
+.cricle{
+    position: absolute;
+    top: 15px;
+    right: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    animation: scaleCricle 3s 15s forwards ease-in-out;
+}
+
+@media (min-width: 1200px) {
+  .cricle {
+    top: 20px;
+    right: 60px;
+  }
+}
+@keyframes scaleCricle {
+    0%{
+        transform: scale(0);
+    }
+    10%{
+        transform: scale(1.3);
+    }
+    20%{
+        transform: scale(0.7);
+    }
+    30%,100%{
+        transform: scale(1);
+    }
+
+}
+.text__cricle{
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-text-pink);
+    border-radius: 50%;
+    border: 5px solid var(--color-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: rotateCricle 5s linear infinite;
+}
+@keyframes rotateCricle{
+    to{
+        transform: rotate(360deg);
+    }
+}
+.text__cricle span{
+    top: 0%;
+    left: 50%;
+    position: absolute;
+    color: var(--color-black);
+    transform: rotate(calc(var(--i) * 24deg));
+    transform-origin: 0 45px;
+    font-family: "Sriracha", cursive;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+.fa-heart{
+    color: var(--color-heart);
+    filter: drop-shadow(0 0 3px var(--color-heart));
+    animation: scaleHeart 1s infinite linear;
+}
+.cricle .fa-heart{
+    position: absolute;
+    transform: scale(0.85);
+}
+@keyframes scaleHeart{
+    50%{
+        transform: scale(1.2);
+    }
+}
+.right .balloon_one{
+    position: absolute;
+    top: -70px;
+    left: -70px;
+    animation: balloon1 2s infinite linear;
+}
+@keyframes balloon1{
+    0%, 50%,100%{
+        transform-origin: bottom right;
+        transform: rotate(0deg);
+    }
+    25%{
+        transform-origin: bottom right;
+        transform: rotate(3deg);
+    }
+    75%{
+        transform-origin: bottom right;
+        transform: rotate(-3deg);
+    }
+}
+.right .balloon_two{
+    position: absolute;
+    top: 170px;
+    right: -65px;
+    z-index: -1;
+    transform: rotate(10deg);
+    animation: balloon2 2s infinite linear;
+}
+@keyframes balloon2 {
+    0%,50%,100%{
+        transform-origin: bottom left;
+        transform: rotate(10deg);
+    }
+    25%{
+        transform-origin: bottom left;
+        transform: rotate(7deg);
+    }
+    75%{
+        transform-origin: bottom left;
+        transform: rotate(13deg);
+    }
+}
+
+.decorate_star{
+    position: absolute;
+    transform: scale(0);
+    background-color: var(--color-black);
+    clip-path: polygon(0 50%, 35% 35%, 50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%);
+    animation: scaleCricle 3s var(--t) forwards, 
+            scaleStar 2s 16s infinite ease-in-out;
+}
+.decorate_star.star1{
+    width: 20px;
+    height: 20px;
+    top: 75px;
+    left: 300px;
+}
+.decorate_star.star2{
+    width: 15px;
+    height: 20px;
+    top: 35px;
+    right: 360px;
+}
+.decorate_star.star3{
+    width: 14px;
+    height: 14px;
+    top: 290px;
+    left: 630px;
+}
+.decorate_star.star4{
+    width: 18px;
+    height: 18px;
+    bottom: 60px;
+    left: 35px;
+}
+.decorate_star.star5{
+    width: 16px;
+    height: 18px;
+    bottom: 140px;
+    left: 500px;
+}
+@keyframes scaleStar {
+    25%{
+        transform: scale(0.8);
+    }
+    50%{
+        transform: scale(1.1);
+    }
+}
+.decorate_bottom{
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+}
+
+@media (min-width: 1024px) {
+    .decorate_bottom img {
+        width: 120px;
+    }
+}
+.decorate_flower--one{
+    position: absolute;
+    top: 250px;
+    left: 50px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+.decorate_flower--two{
+    position: absolute;
+    top: 225px;
+    left: 540px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+.decorate_flower--three{
+    position: absolute;
+    top: 150px;
+    right: 235px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+.smiley__icon{
+    position: absolute;
+    bottom: 180px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    animation: scaleCricle 3s 15s forwards ease-in-out;
+}
+
+@media (min-width: 1024px) {
+    .smiley__icon {
+        left: 600px;
+        transform: scale(0);
+    }
+}
+
+
+.box__letter{
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(0,0,0,.5);
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: none;
+}
+.box__letter .letter__border{
+    position: absolute;
+    width: min(90vw, 700px);
+    height: auto;
+    max-height: 85vh;
+    overflow: visible;
+    background-color: var(--color-white);
+    border-radius: 27px;
+    padding: 17px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    display: none;
+    -webkit-overflow-scrolling: touch;
+}
+.letter__border .letter{
+    width: 100%;
+    height: 100%;
+    max-height: calc(85vh - 34px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: var(--color-bg-letter);
+    border-radius: 10px;
+    padding-top: 15px;
+}
+.letter__border .close{
+    position: absolute;
+    right: -18px;
+    top: -18px;
+    width: 44px;
+    height: 44px;
+    background-color: var(--color-heart);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(246, 31, 31, 0.7);
+    cursor: pointer;
+    z-index: 10001;
+    border: 4px solid var(--color-white);
+    transition: all 0.3s ease;
+    animation: pulseClose 2s infinite;
+}
+@keyframes pulseClose {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(246, 31, 31, 0.7);
+    }
+    50% {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 0 8px rgba(246, 31, 31, 0);
+    }
+}
+.letter__border .close i {
+    color: var(--color-white);
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1;
+}
+.letter__border .close:hover {
+    background-color: var(--color-black);
+    transform: rotate(90deg) scale(1.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    animation: none;
+}
+.letter__border .close:active {
+    transform: rotate(90deg) scale(0.9);
+}
+.letter__border .letter .title__letter{
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+    font-size: 2.4rem;
+}
+.title__letter .fa-solid{
+    margin-left: 5px;
+    font-size: 1.3rem;
+}
+.letter__border .letter .content__letter{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding-top: 1.5rem;
+    padding-bottom: 70px;
+}
+.letter__border .letter .content__letter .left{
+    position: relative;
+    width: 50%;
+    height: 100%;
+    padding: 1.7rem;
+    border-right: 3px solid var(--color-border);
+}
+.content__letter .left #heart__letter{
+    opacity: 0;
+    width: 100%;
+}
+#heart__letter.animationOp{
+    animation: opacityHeart 1s 1s forwards;
+}
+@keyframes opacityHeart{
+    to{
+        opacity: 1;
+    }
+}
+.content__letter .left .heart{
+    position: absolute;
+    opacity: 0;
+}
+.content__letter .left .heart.animation{
+    animation: scaleHeartLetter 1s var(--t) infinite ease-in-out;
+}
+@keyframes scaleHeartLetter{
+    0%{
+        opacity: 1;
+        transform: scale(0);
+    }
+    10%{
+        opacity: 1;
+        transform: scale(1.3);
+    }
+    20%{
+        opacity: 1;
+        transform: scale(0.7);
+    }
+    30%,100%{
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+}
+.content__letter .left .heart_1{
+    top: 90px;
+    left: 30px;
+}
+.content__letter .left .heart_2{
+    top: 20px;
+    right: 70px;
+}
+.content__letter .left .heart_3{
+    bottom: 50px;
+    left: 145px;
+}
+.content__letter .left .heart_4{
+    top: 140px;
+    right: 35px;
+}
+.content__letter .right{
+    position: relative;
+    width: 50%;
+}
+.content__letter .right .love__img{
+    opacity: 0;
+    position: absolute;
+    right: 20px;
+    top: -150px;
+}
+.love__img.animationOp{
+    animation: opacityHeart 1s 1s forwards;
+}
+.content__letter .right .text__letter{
+    margin-top: 60px;
+    padding: 20px 15px 10px 15px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+}
+.content__letter .right #mewmew{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    opacity: 0;
+}
+#mewmew.animationOp{
+    animation: opacityHeart 1s 1s forwards;
+}
+
+
+#copy {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+}
+
+#copy a {
+    text-decoration: none;
+    color: #191919d7;
+}
+
+#copy p {
+    color: #ff3d5a;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ========================================
+   SIGNATURE - CREDIT
+   ======================================== */
+.signature {
+    position: fixed;
+    bottom: 35px;
+    right: 45px;
+    z-index: 100;
+    opacity: 0;
+    animation: fadeInSignature 1s 8s forwards;
+}
+
+.signature span {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #000000;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+@keyframes fadeInSignature {
+    to {
+        opacity: 0.6;
+    }
+}
+
+
+
+/* ========================================
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED
+   ======================================== */
+
+/* Desktop Large Screens (1400px and above) */
+@media screen and (min-width: 1400px) {
+    #wrapper {
+        background-size: 100px 100px;
+    }
+    
+    .content {
+        padding-top: 5rem;
+    }
+    
+    .title {
+        font-size: 4rem;
+    }
+    
+    .content .right .image {
+        width: 380px;
+        height: 380px;
+    }
+    
+    .decorate_star.star1 {
+        left: 20%;
+    }
+    
+    .decorate_star.star2 {
+        right: 20%;
+    }
+    
+    .decorate_star.star3 {
+        left: 50%;
+    }
+    
+    .decorate_star.star5 {
+        left: 35%;
+    }
+    
+    .smiley__icon {
+        left: 45%;
+    }
+}
+
+/* Tablet View (768px and below) */
+@media screen and (max-width: 768px) {
+    .title {
+        font-size: clamp(2rem, 6vw, 3rem);
+        letter-spacing: 4px;
+    }
+    
+    .date__of__birth span {
+        font-size: 1rem;
+    }
+    
+    .name span {
+        font-size: 1.3rem;
+        margin: 0 20px;
+    }
+    
+    .content .right .image {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .decorate_star {
+        transform: scale(0.8);
+    }
+    
+    .cricle {
+        top: 15px;
+        right: 20px;
+    }
+    
+    .text__cricle {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .smiley__icon {
+        bottom: 150px;
+        left: 50%;
+        transform: translateX(-50%) scale(0);
+    }
+    
+    .smiley__icon img {
+        width: 70px;
+    }
+}
+
+/* Mobile View (658px and below) */
+@media screen and (max-width: 658px) {
+    body {
+        overflow-x: hidden;
+    }
+    
+    #wrapper {
+        overflow-x: hidden;
+    }
+    
+    /* Birthday Flags */
+    .flag__birthday {
+        justify-content: space-between;
+        padding: 0;
+    }
+    
+    .flag__birthday .flag__left {
+        transform: rotate(-10deg) translate(0px, 5px);
+        position: absolute;
+        left: 0;
+        width: auto;
+    }
+
+    .flag__birthday .flag__right {
+        transform: rotate(10deg) translate(0px, 5px) scaleX(-1);
+        position: absolute;
+        right: 0;
+        width: auto;
+    }
+
+    /* Main Content Layout */
+    .content {
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+        align-items: center;
+        padding: 2rem 15px;
+    }
+    
+    .content .left,
+    .content .right {
+        width: 100%;
+        padding: 0;
+    }
+
+    /* Title Section */
+    .title {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        letter-spacing: 3px;
+    }
+    
+    .title .hat {
+        right: 10px;
+        top: -40px !important;
+        width: 80px;
+    }
+    
+    .title .hat img {
+        width: 80px;
+    }
+
+    /* Date of Birth */
+    .date__of__birth {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .date__of__birth span {
+        font-size: 1rem;
+        margin: 0 20px;
+    }
+
+    /* Button */
+    #btn__letter {
+        margin-top: 20px;
+        width: auto;
+        min-width: 180px;
+        padding: 8px 20px;
+        font-size: 0.95rem;
+    }
+
+    /* Profile Image & Box */
+    .content .right .image {
+        width: 220px;
+        height: 220px;
+        border: 5px solid var(--color-black);
+    }
+
+    .name {
+        padding: 5px 15px;
+        bottom: -10px;
+    }
+
+    .name span {
+        font-size: 1.1rem;
+        margin: 0 10px;
+    }
+
+    /* Balloons */
+    .right .balloon_one {
+        top: -50px;
+        left: -60px;
+    }
+    
+    .right .balloon_one img {
+        width: 70px !important;
+    }
+
+    .right .balloon_two {
+        top: 140px;
+        right: -50px;
+    }
+    
+    .right .balloon_two img {
+        width: 70px !important;
+    }
+
+    /* Rotating Circle Badge */
+    .cricle {
+        top: 15px;
+        right: 10px;
+    }
+    
+    .text__cricle {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .text__cricle span {
+        transform-origin: 0 35px;
+        font-size: 0.6rem;
+    }
+
+    /* Decorative Stars */
+    .decorate_star.star1 {
+        width: 15px;
+        height: 15px;
+        top: 50px;
+        left: 20px;
+    }
+    
+    .decorate_star.star2 {
+        width: 12px;
+        height: 12px;
+        top: 100px;
+        right: 20px;
+    }
+    
+    .decorate_star.star3 {
+        width: 14px;
+        height: 14px;
+        top: auto;
+        bottom: 180px;
+        left: 50%;
+        transform: translateX(-50%) scale(0);
+    }
+    
+    .decorate_star.star4 {
+        width: 16px;
+        height: 16px;
+        bottom: 100px;
+        left: 20px;
+    }
+    
+    .decorate_star.star5 {
+        width: 14px;
+        height: 14px;
+        bottom: 120px;
+        left: auto;
+        right: 30px;
+    }
+
+    /* Decorative Flowers */
+    .decorate_flower--one {
+        top: 180px;
+        left: 15px;
+    }
+    
+    .decorate_flower--one img {
+        width: 18px;
+    }
+    
+    .decorate_flower--two {
+        top: 160px;
+        left: auto;
+        right: 15px;
+    }
+    
+    .decorate_flower--two img {
+        width: 18px;
+    }
+    
+    .decorate_flower--three {
+        top: 120px;
+        right: 50%;
+        transform: translateX(50%) scale(0);
+    }
+    
+    .decorate_flower--three img {
+        width: 18px;
+    }
+
+    /* Smiley Icon */
+    .smiley__icon {
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%) scale(0);
+    }
+    
+    .smiley__icon img {
+        width: 60px;
+    }
+    
+    /* Decorative Bottom */
+    .decorate_bottom {
+        right: 0;
+        bottom: -10px;
+    }
+    
+    .decorate_bottom img {
+        width: 70px;
+    }
+
+    /* Letter Modal */
+    .box__letter .letter__border {
+        width: 92vw;
+        max-height: 85vh;
+        height: auto;
+        overflow: visible;
+        padding: 12px;
+    }
+
+    .letter__border .letter {
+        padding-top: 10px;
+    }
+
+    .letter__border .letter .title__letter {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .letter__border .letter .content__letter {
+        display: flex;
+        flex-direction: row;
+        padding-top: 0.5rem;
+        padding-bottom: 40px;
+    }
+
+    .content__letter .left {
+        width: 35%;
+        padding: 8px;
+        border-right: 2px solid var(--color-border);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    
+    .content__letter .left #heart__letter {
+        width: 100%;
+        max-width: 120px;
+    }
+    
+    .content__letter .left .heart {
+        width: 15px;
+    }
+
+    .content__letter .right {
+        width: 65%;
+        padding: 8px;
+    }
+
+    .content__letter .right .love__img {
+        right: 10px;
+        top: -60px;
+    }
+    
+    .content__letter .right .love__img img {
+        width: 80px;
+    }
+
+    .content__letter .right .text__letter {
+        margin-top: 20px;
+        padding: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        text-align: left;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .content__letter .right .text__letter p {
+        margin: 0;
+    }
+    
+    .content__letter .right #mewmew {
+        width: 60px;
+        bottom: -30px;
+        right: 5px;
+    }
+
+    .letter__border .close {
+        width: 42px;
+        height: 42px;
+        right: -15px;
+        top: -15px;
+        border: 4px solid var(--color-white);
+    }
+    
+    .letter__border .close i {
+        font-size: 1.3rem;
+    }
+}
+
+/* Extra Small Mobile (480px and below) */
+@media screen and (max-width: 480px) {
+    .title {
+        font-size: clamp(1.5rem, 10vw, 2rem);
+        letter-spacing: 2px;
+    }
+    
+    .content .right .image {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .name span {
+        font-size: 0.95rem;
+        margin: 0 8px;
+    }
+    
+    .date__of__birth span {
+        font-size: 0.9rem;
+        margin: 0 15px;
+    }
+    
+    #btn__letter {
+        min-width: 160px;
+        padding: 7px 18px;
+        font-size: 0.9rem;
+    }
+    
+    .content__letter .right .text__letter {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+    
+    .letter__border .letter .title__letter {
+        font-size: 1.1rem;
+    }
+}
+
+/* Landscape Orientation for Mobile */
+@media screen and (max-width: 900px) and (max-height: 600px) and (orientation: landscape) {
+    #wrapper {
+        min-height: 100vh;
+    }
+    
+    .content {
+        flex-direction: row;
+        padding: 1rem 15px;
+        gap: 20px;
+    }
+    
+    .content .left,
+    .content .right {
+        width: 50%;
+    }
+    
+    .title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+    
+    .title .hat img {
+        width: 60px;
+    }
+    
+    .content .right .image {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .flag__birthday .flag__left,
+    .flag__birthday .flag__right {
+        max-width: 180px;
+    }
+    
+    .decorate_star,
+    .decorate_flower--one,
+    .decorate_flower--two,
+    .decorate_flower--three {
+        display: none;
+    }
+}
+
+/* Performance Optimization */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
